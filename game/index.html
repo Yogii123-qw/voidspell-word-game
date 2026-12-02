@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voidspell: every word burns its letters</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>VOIDSPELL</h1>
+      <p>Every word you play burns its letters forever.</p>
+    </div>
+    <div class="stats" aria-label="Game status">
+      <div class="stat"><span>Score</span><strong id="stat-score">0</strong></div>
+      <div class="stat"><span>Turn</span><strong id="stat-turn">1 / 8</strong></div>
+      <div class="stat"><span>Bag</span><strong id="stat-bag">66</strong></div>
+      <div class="stat"><span>Void</span><strong id="stat-void">0</strong></div>
+    </div>
+    <button id="theme-button" class="ghost-button" type="button">Light</button>
+  </header>
+
+  <section class="layout">
+    <div class="board panel">
+      <div class="tray-wrap">
+        <p class="tray-label">Your word</p>
+        <div id="word-tray" class="word-tray" aria-label="Current word"></div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="hand" class="hand" aria-label="Letter tiles in hand"></div>
+
+      <div class="actions">
+        <button id="play-button" class="primary-button" type="button">Burn word</button>
+        <button id="clear-button" class="ghost-button" type="button">Clear</button>
+        <button id="swap-button" class="ghost-button" type="button">Swap hand (2)</button>
+        <button id="hint-button" class="ghost-button" type="button">Hint -25 (2)</button>
+      </div>
+      <p class="controls-line">Click tiles or type letters. Backspace removes. Enter burns the word.</p>
+      <div id="played-strip" class="played-strip" aria-label="Words already burned"></div>
+    </div>
+
+    <aside class="side">
+      <section class="panel rules">
+        <h2>How to play</h2>
+        <ol>
+          <li>Draw 8 tiles. Build a word of 3 or more letters.</li>
+          <li>Played letters go to the Void and never return.</li>
+          <li>Unplayed tiles go back into the bag.</li>
+          <li>Score is letter points times word length, for 8 turns.</li>
+          <li>Echo: a letter already in the Void adds its points again.</li>
+        </ol>
+      </section>
+      <section class="panel void-panel">
+        <h2>The Void</h2>
+        <p class="void-note">Burned letters. Reuse one for echo points.</p>
+        <div id="void-grid" class="void-grid" aria-label="Burned letters"></div>
+      </section>
+    </aside>
+  </section>
+
+  <div id="overlay" class="overlay" hidden>
+    <section class="overlay-card" aria-labelledby="overlay-title">
+      <p class="overlay-kicker" id="overlay-kicker">A word game about spending the alphabet</p>
+      <h2 id="overlay-title">VOIDSPELL</h2>
+      <div id="overlay-body"></div>
+      <button id="overlay-button" class="primary-button big" type="button">Start burning</button>
+    </section>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
